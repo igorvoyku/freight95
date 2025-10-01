@@ -1,0 +1,4 @@
+generator client { provider = "prisma-client-js" }
+datasource db { provider = "postgresql"; url = env("DATABASE_URL") }
+model Entity { id String @id @default(cuid()) type String name String city String? state String? scoreOverall Float? scorePayReliability Float? scoreFacilityDwell Float? reviews Review[] @@unique([name,type], name: "unique_name_type") @@index([type,name]) }
+model Review { id String @id @default(cuid()) entity Entity @relation(fields: [entityId], references: [id]) entityId String summary String body String rating Int hasEvidence Boolean @default(false) createdAt DateTime @default(now()) @@index([entityId]) }
